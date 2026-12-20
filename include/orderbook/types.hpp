@@ -10,17 +10,24 @@ using OrderId = std::uint64_t;
 using Price = std::int64_t;     // price in integer ticks, never double
 using Quantity = std::uint64_t;
 
-// TODO(stage 1): make Side an enum class with Buy and Sell
 enum class Side {
-    // ...
+    Buy,
+    Sell
 };
 
-// TODO(stage 1): id, side, price, quantity, timestamp
 struct Order {
+    OrderId id;
+    Side side;
+    Price price;
+    Quantity quantity;
+    std::uint64_t timestamp;
 };
 
-// TODO(stage 1): buy order id, sell order id, price, quantity
 struct Trade {
+    OrderId buy_order_id;
+    OrderId sell_order_id;
+    Price price;
+    Quantity quantity;
 };
 
 }  // namespace ob

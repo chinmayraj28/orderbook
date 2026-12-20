@@ -1,13 +1,18 @@
 #include <catch2/catch_test_macros.hpp>
 #include "orderbook/types.hpp"
 
-// Stage 1 tests. Replace this placeholder once your types have fields.
-TEST_CASE("project builds and tests run") {
-    REQUIRE(1 + 1 == 2);
+TEST_CASE("an order keeps its fields") {
+    ob::Order o{1, ob::Side::Buy, 10050, 100, 0};
+    REQUIRE(o.price == 10050);
+    REQUIRE(o.side == ob::Side::Buy);
+    REQUIRE(o.id == 1);
+    REQUIRE(o.quantity == 100);
 }
 
-// Example of what to write next (uncomment once Order has fields):
-// TEST_CASE("an order keeps its fields") {
-//     ob::Order o{/* id */ 1, ob::Side::Buy, /* price */ 10050, /* qty */ 100, /* ts */ 0};
-//     REQUIRE(o.price == 10050);
-// }
+TEST_CASE("a trade keeps its fields"){
+    ob::Trade o{1, 5, 10000, 100};
+    REQUIRE(o.buy_order_id == 1);
+    REQUIRE(o.sell_order_id == 5);
+    REQUIRE(o.price == 10000);
+    REQUIRE(o.quantity == 100);
+}
